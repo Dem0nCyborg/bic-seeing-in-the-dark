@@ -27,6 +27,10 @@ pip install -r requirements.txt
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+# GPU clusters (iLab, Amarel): install the CUDA 12.9 build of PyTorch first
+pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu129
+pip install -r requirements.txt
+
 python scripts/check_env.py       # versions, GPU, tiny snnTorch forward pass
 ```
 

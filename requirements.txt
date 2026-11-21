@@ -3,13 +3,17 @@
 # on every machine; do not upgrade without regenerating and re-checking
 # tests/lowlight_checksums.json.
 #
+# torch 2.13.0 is used (not newer) because it is the latest release with a
+# CUDA 12.9 build, which runs on iLab's driver (CUDA 12.9) and its Blackwell GPUs.
+#
 # Install:
-#   GPU cluster / Colab / Mac:  pip install -r requirements.txt
-#   CPU-only Linux (smaller):   pip install torch==2.15.0 torchvision==0.29.2 \
-#                                 --index-url https://download.pytorch.org/whl/cpu
+#   Mac / Colab:                pip install -r requirements.txt
+#   GPU cluster (iLab, Amarel): pip install torch==2.13.0 torchvision==0.28.0 \
+#                                 --index-url https://download.pytorch.org/whl/cu129
 #                               pip install -r requirements.txt
-torch==2.15.0
-torchvision==0.29.2
+#   CPU-only Linux (CI):        same, with --index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0
+torchvision==0.28.0
 snntorch==1.0.0
 numpy==2.5.3
 scipy==1.18.1
