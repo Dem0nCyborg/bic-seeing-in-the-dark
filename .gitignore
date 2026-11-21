@@ -1,0 +1,30 @@
+# Datasets (downloaded by torchvision)
+data/
+
+# Resume checkpoints are never committed (plan §3.5)
+runs/*/last.pt
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Cluster job output
+slurm-*.out
+*.err
