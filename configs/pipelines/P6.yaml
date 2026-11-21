@@ -1,0 +1,10 @@
+# P6: Same input as P4 without spikes (plan §3.3)
+pipeline:
+  id: P6
+  norm: local
+  dog: true
+  encoding: none
+  model: cnn
+  in_channels: 2
+  tier: "core"
+  eval_fixed: false   # also evaluated with norm_eval = fixed

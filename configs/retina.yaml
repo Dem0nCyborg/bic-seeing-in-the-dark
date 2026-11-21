@@ -1,0 +1,22 @@
+# Retina front end parameters (plan §2.2).
+# status: UNTUNED until Phase 3, then FROZEN. After FROZEN, nothing here changes.
+
+status: UNTUNED
+
+# Tuned in Phase 3 on Fashion-MNIST validation data, then frozen for all datasets.
+sigma_c: null            # grid {0.7, 1.0, 1.4}
+sigma_s_ratio: 2.0       # sigma_s = 2 * sigma_c (locked)
+sigma_a: null            # grid {4, 6}
+eps_rel: null            # grid {0.01, 0.03, 0.1}
+
+# Locked filter rules
+kernel_size_rule: "2*ceil(3*sigma)+1"
+padding: reflect
+cifar_sigma_scale: 1.1428571428571428   # 32 / 28, multiplies every sigma for cifar10g
+
+# Fixed per-dataset gains, computed in Phase 3 from 5,000 clean training images
+# (99th percentile rule, plan §2.2).
+gains:
+  mnist:    {g: null, c_adapt: null}
+  fmnist:   {g: null, c_adapt: null}
+  cifar10g: {g: null, c_adapt: null}

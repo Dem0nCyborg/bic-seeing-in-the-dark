@@ -1,0 +1,9 @@
+# Fixed XAI test indices (plan Phase 6): 16 per dataset, stratified by class, seed 123.
+# Filled in Phase 6.
+status: TODO_PHASE_6
+selection_seed: 123
+per_dataset: 16
+indices:
+  mnist: []
+  fmnist: []
+  cifar10g: []

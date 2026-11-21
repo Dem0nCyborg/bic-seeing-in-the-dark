@@ -1,0 +1,10 @@
+# P8: Retina input + temporal coding (plan §3.3)
+pipeline:
+  id: P8
+  norm: local
+  dog: true
+  encoding: latency
+  model: snn
+  in_channels: 2
+  tier: "stretch S2"
+  eval_fixed: false   # also evaluated with norm_eval = fixed

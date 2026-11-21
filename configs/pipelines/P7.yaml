@@ -1,0 +1,10 @@
+# P7: Adaptation without ON/OFF filtering (plan §3.3)
+pipeline:
+  id: P7
+  norm: local
+  dog: false
+  encoding: rate
+  model: snn
+  in_channels: 1
+  tier: "core"
+  eval_fixed: false   # also evaluated with norm_eval = fixed

@@ -1,0 +1,15 @@
+dataset:
+  name: cifar10g
+  dataset_id: 2
+  torchvision_class: CIFAR10
+  grayscale: itu_r_601_2       # L = 0.2989 R + 0.587 G + 0.114 B (torchvision coefficients)
+  image_size: 32
+  n_train: 45000
+  n_val: 5000
+  n_test: 10000
+  model_size: cifar
+
+training:
+  lr: 5.0e-4
+  max_epochs: 40               # standard track
+  max_epochs_compressed: 30    # used when base.yaml track == compressed
