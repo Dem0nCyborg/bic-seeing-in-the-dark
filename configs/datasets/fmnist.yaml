@@ -1,0 +1,12 @@
+dataset:
+  name: fmnist
+  dataset_id: 1
+  torchvision_class: FashionMNIST
+  image_size: 28
+  n_train: 54000
+  n_val: 6000
+  n_test: 10000
+  model_size: small
+
+training:
+  max_epochs: 15

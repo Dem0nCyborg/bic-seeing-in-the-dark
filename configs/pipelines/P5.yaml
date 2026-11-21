@@ -1,0 +1,10 @@
+# P5: Conventional CNN control (plan §3.3)
+pipeline:
+  id: P5
+  norm: global
+  dog: false
+  encoding: none
+  model: cnn
+  in_channels: 1
+  tier: "core"
+  eval_fixed: true   # also evaluated with norm_eval = fixed

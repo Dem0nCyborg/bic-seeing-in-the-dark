@@ -1,0 +1,10 @@
+# P2: Temporal-coding baseline (plan §3.3)
+pipeline:
+  id: P2
+  norm: global
+  dog: false
+  encoding: latency
+  model: snn
+  in_channels: 1
+  tier: "core"
+  eval_fixed: false   # also evaluated with norm_eval = fixed

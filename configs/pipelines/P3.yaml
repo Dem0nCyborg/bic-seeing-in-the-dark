@@ -1,0 +1,10 @@
+# P3: Effect of ON/OFF filters alone (plan §3.3)
+pipeline:
+  id: P3
+  norm: global
+  dog: true
+  encoding: rate
+  model: snn
+  in_channels: 2
+  tier: "core"
+  eval_fixed: false   # also evaluated with norm_eval = fixed

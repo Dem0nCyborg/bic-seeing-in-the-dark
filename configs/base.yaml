@@ -1,0 +1,48 @@
+# Shared defaults (plan §2.2). Dataset and pipeline files are merged on top of this
+# by src.utils.load_config. Do not change locked values here; use plan §10.
+
+project: bic-seeing-in-the-dark
+plan_version: "1.1"
+
+# Selected once in Phase 1 (plan §1.3), not revisited. Deadline 2026-12-18 with
+# 19-21 working days left -> compressed: CIFAR pipelines P1, P3, P4, P5, P6;
+# CIFAR max 30 epochs; Phase 9 (stretch) skipped; deletion levels clean and 3.
+track: compressed
+
+lowlight:
+  lambda_ref: 1000
+  photons: [.inf, 1000, 300, 100, 30, 10, 3, 1]   # .inf = clean
+  sigma_read: [0, 1]
+  noise_seed_base: 2026                              # rng([2026, dataset_id, split_id, level_index, sigma_read])
+
+training:
+  optimizer: adam
+  lr: 1.0e-3
+  batch_size: 128
+  early_stopping_patience: 5
+  early_stopping_metric: val_acc_clean
+  seeds: [0, 1, 2]
+  val_fraction: 0.1
+  split_seed: 42
+
+encoding:
+  T: 25
+  latency_threshold: 0.01
+
+snn:
+  beta: 0.9
+  threshold: 1.0
+  surrogate: fast_sigmoid
+  surrogate_slope: 25
+  reset_mechanism: subtract
+  learn_beta: false
+  loss: ce_rate_loss          # pre-approved fallback (Phase 2 only): membrane CE
+
+evaluation:
+  batch_size: 500
+  rate_generator_seed: 7
+
+energy:
+  e_ac_pJ: 0.9                # SNN body: SynOps x 0.9 pJ
+  e_mac_pJ: 4.6               # CNN body and front end: MACs x 4.6 pJ
+  source: "Horowitz 2014, 45 nm (estimates, not hardware measurements)"
