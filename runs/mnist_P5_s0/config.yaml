@@ -1,0 +1,149 @@
+project: bic-seeing-in-the-dark
+plan_version: '1.1'
+track: compressed
+lowlight:
+  lambda_ref: 1000
+  photons:
+  - .inf
+  - 1000
+  - 300
+  - 100
+  - 30
+  - 10
+  - 3
+  - 1
+  sigma_read:
+  - 0
+  - 1
+  noise_seed_base: 2026
+training:
+  optimizer: adam
+  lr: 0.001
+  batch_size: 128
+  early_stopping_patience: 5
+  early_stopping_metric: val_acc_clean
+  seeds:
+  - 0
+  - 1
+  - 2
+  val_fraction: 0.1
+  split_seed: 42
+  max_epochs: 10
+encoding:
+  T: 25
+  latency_threshold: 0.01
+snn:
+  beta: 0.9
+  threshold: 1.0
+  surrogate: fast_sigmoid
+  surrogate_slope: 25
+  reset_mechanism: subtract
+  learn_beta: false
+  loss: ce_rate_loss
+evaluation:
+  batch_size: 500
+  rate_generator_seed: 7
+energy:
+  e_ac_pJ: 0.9
+  e_mac_pJ: 4.6
+  source: Horowitz 2014, 45 nm (estimates, not hardware measurements)
+dataset:
+  name: mnist
+  dataset_id: 0
+  torchvision_class: MNIST
+  image_size: 28
+  n_train: 54000
+  n_val: 6000
+  n_test: 10000
+  model_size: small
+pipeline:
+  id: P5
+  norm: global
+  dog: false
+  encoding: none
+  model: cnn
+  in_channels: 1
+  tier: core
+  eval_fixed: true
+retina:
+  status: UNTUNED
+  sigma_c: null
+  sigma_s_ratio: 2.0
+  sigma_a: null
+  eps_rel: null
+  kernel_size_rule: 2*ceil(3*sigma)+1
+  padding: reflect
+  cifar_sigma_scale: 1.1428571428571428
+  gains:
+    mnist:
+      g: null
+      c_adapt: null
+    fmnist:
+      g: null
+      c_adapt: null
+    cifar10g:
+      g: null
+      c_adapt: null
+run:
+  run_id: mnist_P5_s0
+  dataset: mnist
+  pipeline: P5
+  seed: 0
+  pipeline_spec:
+    norm: global
+    dog: false
+    encoding: none
+    model: cnn
+    in_channels: 1
+    tier: core
+  git_commit: f7b74a80e2def3ba5f02d95bf24e06ab5f2e980d
+  device: cuda
+  device_name: NVIDIA L40S
+  status: complete
+  started: '2026-11-28 10:25:23'
+  debug: null
+  finished: '2026-11-28 10:25:43'
+  epochs_trained: 10
+  best_epoch: 10
+  best_val_acc: 0.988167
+  stopped_early: false
+  mean_epoch_time_s: 0.72
+  total_train_time_s: 7.2
+  git_commit_note: 'recorded by hand in Phase 2: git could not run on the Amarel compute
+    node, so the job wrote ''unknown''. The job ran branch phase-02-engine, whose
+    only Phase 2 commit is this one (fetched and checked out on Amarel just before
+    sbatch). Fixed in utils.git_hash for later runs.'
+env:
+  python: 3.12.9
+  platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
+  torch: 2.13.0+cu129
+  torchvision: 0.28.0+cu129
+  snntorch: 1.0.0
+  numpy: 2.5.3
+  scipy: 1.18.1
+  pandas: 3.0.5
+  matplotlib: 3.11.2
+  seaborn: 0.13.2
+  pyyaml: 6.0.3
+  pytest: 9.1.1
+evaluation_run:
+  git_commit: f7b74a80e2def3ba5f02d95bf24e06ab5f2e980d
+  device: cuda
+  device_name: NVIDIA L40S
+  n_rows: 30
+  limit: null
+  seconds: 4.3
+  finished: '2026-11-28 10:25:51'
+  env:
+    python: 3.12.9
+    platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
+    torch: 2.13.0+cu129
+    torchvision: 0.28.0+cu129
+    snntorch: 1.0.0
+    numpy: 2.5.3
+    scipy: 1.18.1
+    pandas: 3.0.5
+    matplotlib: 3.11.2
+    seaborn: 0.13.2
+    pyyaml: 6.0.3
+    pytest: 9.1.1

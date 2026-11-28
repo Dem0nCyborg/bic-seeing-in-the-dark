@@ -10,7 +10,7 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 1 (foundation) in progress. Results, figures and the live demo
+> **Status:** Phase 2 (spiking engine and baselines). Results, figures and the live demo
 > are added in later phases. This README is a stub and is completed in Phase 10.
 
 ## Setup
@@ -47,6 +47,25 @@ pytest -m "not data"     # fast CPU tests (what CI runs)
 pytest                   # everything, including dataset and checksum tests
 python scripts/make_checksums.py   # verify low-light noise matches the committed checksums
 ```
+
+## Train and evaluate
+
+```bash
+python -m src.train    --dataset mnist --pipeline P1 --seed 0 [--resume]   # -> runs/mnist_P1_s0/
+python -m src.evaluate --run runs/mnist_P1_s0                              # -> eval.csv, preds.npz
+python scripts/check_phase2_gate.py                                        # Phase 2 Exit Gate
+python scripts/time_epoch.py --pipelines P1 P5                             # epoch timing on this machine
+```
+
+Slurm (submit from the repo root; re-submitting resumes or skips a finished run):
+
+```bash
+sbatch --job-name=mnist_P1_s0 scripts/slurm/ilab_run.sh   mnist P1 0    # iLab
+sbatch --job-name=mnist_P1_s0 scripts/slurm/amarel_run.sh mnist P1 0    # Amarel
+```
+
+Rate-coded evaluation draws its spikes from a CPU `torch.Generator` (seed 7), so `eval.csv`
+for a given model is identical on CPU and GPU. Training spikes use the device RNG.
 
 ## Figures
 
