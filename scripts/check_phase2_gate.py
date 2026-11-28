@@ -61,6 +61,8 @@ def main() -> int:
         cfg = load_yaml(rd / "config.yaml")
         check(cfg["run"]["status"] == "complete", f"training status complete (best epoch {cfg['run'].get('best_epoch')})")
         check(not cfg["run"].get("debug"), "no smoke-test limits used")
+        commit = str(cfg["run"].get("git_commit", "unknown"))
+        check(commit != "unknown" and "dirty" not in commit, f"git commit recorded ({commit[:12]})")
         load_run(rd, "cpu")
         check(True, "model.pt loads on CPU")
 

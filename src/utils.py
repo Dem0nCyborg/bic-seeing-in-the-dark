@@ -172,7 +172,11 @@ def _csv_cell(v: Any) -> Any:
 
 # --------------------------------------------------------------------------- git / env
 def git_hash(short: bool = False) -> str:
-    """Current commit hash, with ``-dirty`` if there are uncommitted changes; 'unknown' outside git."""
+    """Current commit hash, with ``-dirty`` if there are uncommitted changes; 'unknown' outside git.
+
+    If the ``git`` program cannot run (e.g. on some cluster compute nodes), the hash is read
+    directly from ``.git`` (HEAD, refs, packed-refs) and ``-nodirtycheck`` is appended, because
+    uncommitted changes cannot be detected without git."""
     try:
         args = ["git", "rev-parse", "--short" if short else "--verify", "HEAD"]
         h = subprocess.run(args, cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout.strip()
@@ -182,7 +186,35 @@ def git_hash(short: bool = False) -> str:
         ).stdout.strip()
         return f"{h}-dirty" if dirty else h
     except (OSError, subprocess.CalledProcessError):
-        return "unknown"
+        h = git_hash_from_files()
+        if h is None:
+            return "unknown"
+        return f"{h[:7] if short else h}-nodirtycheck"
+
+
+def git_hash_from_files(repo: str | os.PathLike | None = None) -> str | None:
+    """Commit hash of HEAD read from the .git directory without running git (None if not found)."""
+    gdir = Path(repo) if repo is not None else REPO_ROOT
+    gdir = gdir / ".git"
+    try:
+        if gdir.is_file():  # worktree / submodule: "gitdir: <path>"
+            gdir = (gdir.parent / gdir.read_text().split(":", 1)[1].strip()).resolve()
+        head = (gdir / "HEAD").read_text().strip()
+        if not head.startswith("ref:"):
+            return head if len(head) == 40 else None
+        ref = head.split(":", 1)[1].strip()
+        ref_file = gdir / ref
+        if ref_file.exists():
+            return ref_file.read_text().strip()
+        packed = gdir / "packed-refs"
+        if packed.exists():
+            for line in packed.read_text().splitlines():
+                parts = line.strip().split(" ")
+                if len(parts) == 2 and parts[1] == ref:
+                    return parts[0]
+    except OSError:
+        return None
+    return None
 
 
 def env_versions() -> dict[str, str]:

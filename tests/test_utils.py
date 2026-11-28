@@ -96,3 +96,51 @@ def test_write_csv_column_order_and_append(tmp_path):
     assert rows == [cols, ["r", "0.5", ""], ["s", "", ""]]
     with pytest.raises(KeyError):
         write_csv(path, [{"bogus": 1}], cols)
+
+
+# --------------------------------------------------------------------------- git hash without git
+def _fake_repo(tmp_path, head, refs=None, packed=None):
+    g = tmp_path / ".git"
+    g.mkdir()
+    (g / "HEAD").write_text(head + "\n")
+    for ref, h in (refs or {}).items():
+        (g / ref).parent.mkdir(parents=True, exist_ok=True)
+        (g / ref).write_text(h + "\n")
+    if packed:
+        (g / "packed-refs").write_text("# pack-refs with: peeled fully-peeled sorted\n" + packed + "\n")
+    return tmp_path
+
+
+H = "f7b74a8" + "0" * 33
+
+
+def test_git_hash_from_files_branch_ref(tmp_path):
+    from src.utils import git_hash_from_files
+    repo = _fake_repo(tmp_path, "ref: refs/heads/phase-02-engine", refs={"refs/heads/phase-02-engine": H})
+    assert git_hash_from_files(repo) == H
+
+
+def test_git_hash_from_files_packed_and_detached(tmp_path):
+    from src.utils import git_hash_from_files
+    a = tmp_path / "a"
+    a.mkdir()
+    _fake_repo(a, "ref: refs/heads/main", packed=f"{H} refs/heads/main")
+    assert git_hash_from_files(a) == H
+    b = tmp_path / "b"
+    b.mkdir()
+    _fake_repo(b, H)
+    assert git_hash_from_files(b) == H
+    assert git_hash_from_files(tmp_path / "nowhere") is None
+
+
+def test_git_hash_falls_back_when_git_cannot_run(tmp_path, monkeypatch):
+    import subprocess
+    from src import utils
+    repo = _fake_repo(tmp_path, "ref: refs/heads/x", refs={"refs/heads/x": H})
+
+    def no_git(*_a, **_k):
+        raise OSError("git not found")
+    monkeypatch.setattr(utils, "REPO_ROOT", repo)
+    monkeypatch.setattr(subprocess, "run", no_git)
+    assert utils.git_hash() == f"{H}-nodirtycheck"
+    assert utils.git_hash(short=True) == "f7b74a8-nodirtycheck"
