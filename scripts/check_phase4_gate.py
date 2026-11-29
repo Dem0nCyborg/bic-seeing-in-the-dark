@@ -187,7 +187,10 @@ def main() -> int:
     fresh = collect(runs_dir)
     check(fresh.equals(m_str), "identical to the concatenated run eval.csv files (rerun collect_results.py if not)")
     m = pd.read_csv(mpath)
-    num = ["accuracy", "n_images", "frontend_macs_per_img", "energy_body_pJ", "energy_frontend_pJ", "energy_total_pJ"]
+    if m.empty:
+        print("\nRESULT: FAIL (no rows yet: are the jobs finished? then rerun collect_results.py)")
+        return 1
+    num =["accuracy", "n_images", "frontend_macs_per_img", "energy_body_pJ", "energy_frontend_pJ", "energy_total_pJ"]
     check(not m[num].isna().any().any(), "no NaNs in accuracy, n_images and energy columns")
     snn = m.model == "snn"
     snn_cols = ["input_spikes_per_img", "spikes_L1", "spikes_L2", "spikes_out", "spikes_per_img", "synops_per_img"]

@@ -10,7 +10,8 @@
 #
 # One task of a sweep job array: train + evaluate the run on line (SLURM_ARRAY_TASK_ID + 1) of
 # RUNLIST ("DATASET PIPELINE SEED" per line). Submitted by scripts/sweep.py --slurm, which adds
-# the cluster's GPU flags (Amarel: --partition=gpu --gres=gpu:1; iLab: -G 1).
+# the cluster's GPU flags (Amarel: --partition=gpu --gres=gpu:1 --constraint=ampere|adalovelace,
+# because V100 nodes cannot run the pinned CUDA 12.9 PyTorch build; iLab: -G 1).
 # A requeued or re-submitted task resumes from last.pt; a completed run is skipped by train.
 set -euo pipefail
 

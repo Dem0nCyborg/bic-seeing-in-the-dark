@@ -2,7 +2,7 @@
 # by src.utils.load_config. Do not change locked values here; use plan §10.
 
 project: bic-seeing-in-the-dark
-plan_version: "1.1"
+plan_version: "1.2"
 
 # Selected once in Phase 1 (plan §1.3), not revisited. Deadline 2026-12-18 with
 # 19-21 working days left -> compressed: CIFAR pipelines P1, P3, P4, P5, P6;

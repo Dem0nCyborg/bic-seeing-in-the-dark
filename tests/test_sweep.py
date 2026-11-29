@@ -90,7 +90,7 @@ def test_sweep_dry_run_reports_pending(tmp_path, monkeypatch, capsys):
     assert sweep.main(["--datasets", "mnist", "fmnist", "--pipelines", *SMALL, "--slurm", "--dry-run"]) == 0
     out = capsys.readouterr().out
     assert "42 runs: 0 complete, 0 trained, 0 partial, 42 missing" in out
-    assert "--array=0-41" in out and "--partition=gpu" in out
+    assert "--array=0-41" in out and "--partition=gpu" in out and "--constraint=ampere|adalovelace" in out
 
 
 def test_sweep_refuses_a_dirty_checkout(tmp_path, monkeypatch):

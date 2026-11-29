@@ -42,7 +42,7 @@ def test_load_config_every_combination(dataset, pipeline):
 
 def test_config_values_match_plan():
     assert load_config("mnist", "P1")["training"]["max_epochs"] == 10
-    assert load_config("fmnist", "P1")["training"]["max_epochs"] == 15
+    assert load_config("fmnist", "P1")["training"]["max_epochs"] == 30  # plan v1.2
     c = load_config("cifar10g", "P4")
     assert c["track"] in ("standard", "compressed")
     assert c["training"]["max_epochs"] == (30 if c["track"] == "compressed" else 40)

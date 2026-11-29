@@ -33,8 +33,10 @@ from src.utils import DATASETS, PIPELINES, RUNS_DIR, load_yaml, make_run_id  # n
 
 N_LEVELS = 15  # (photons, sigma_read) pairs per norm mode (plan §3.5)
 ARRAY_SCRIPT = "scripts/slurm/array_run.sh"
+# Amarel: only Ampere (A100) and Ada Lovelace (L40S) nodes; the pinned CUDA 12.9 PyTorch build has
+# no kernels for the partition's Volta (V100) nodes.
 CLUSTER_FLAGS = {
-    "amarel": ["--partition=gpu", "--gres=gpu:1"],
+    "amarel": ["--partition=gpu", "--gres=gpu:1", "--constraint=ampere|adalovelace"],
     "ilab": ["-G", "1"],
 }
 
