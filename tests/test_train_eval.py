@@ -103,6 +103,33 @@ def test_train_then_evaluate_writes_schema(tmp_path, pid, n_rows):
     assert all(preds[k].dtype == np.int8 and preds[k].shape == (40,) for k in preds.files)
 
 
+RETINA_TEST = {"retina": {"status": "TEST", "sigma_c": 1.0, "sigma_a": 6, "eps_rel": 0.03,
+                          "gains": {"mnist": {"g": 4.0, "c_adapt": 3.0}}}}
+
+
+@pytest.mark.parametrize("pid,norm,fe_macs", [("P3", "global", 784 * 169), ("P4", "local", 784 * (169 + 1371)),
+                                               ("P6", "local", 784 * (169 + 1371)), ("P7", "local", 784 * 1371)])
+def test_retina_train_then_evaluate(tmp_path, pid, norm, fe_macs):
+    """Retina pipelines run through the unchanged train / evaluate engine (Phase 3)."""
+    cfg = train_run("mnist", pid, 0, device=torch.device("cpu"), runs_dir=tmp_path, max_epochs=1,
+                    data=_toy_data(), overrides=RETINA_TEST, log=_quiet)
+    assert cfg["retina"]["sigma_c"] == 1.0
+    run_dir = tmp_path / f"mnist_{pid}_s0"
+    evaluate_run(run_dir, torch.device("cpu"), data_fn=_toy_test_fn(), log=_quiet)
+    df = pd.read_csv(run_dir / "eval.csv")
+    assert list(df.columns) == EVAL_COLUMNS and len(df) == 15
+    assert set(df["norm_eval"]) == {norm}
+    assert (df["frontend_macs_per_img"] == fe_macs).all()
+    assert np.allclose(df["energy_frontend_pJ"], fe_macs * 4.6)
+    assert df["accuracy"].between(0, 1).all()
+    if pid == "P6":
+        assert (df["macs_per_img"] == 792_320 + 2 * 172_800 - 172_800).all()  # conv1 has 2 input channels
+    else:
+        assert (df["spikes_per_img"] > 0).all()
+    preds = np.load(run_dir / "preds.npz")
+    assert f"pinf_r0_{norm}" in preds.files and f"p1_r1_{norm}" in preds.files
+
+
 def test_evaluation_is_deterministic(tmp_path):
     train_run("mnist", "P1", 0, device=torch.device("cpu"), runs_dir=tmp_path, max_epochs=1,
               data=_toy_data(), log=_quiet)
