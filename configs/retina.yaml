@@ -1,22 +1,31 @@
 # Retina front end parameters (plan §2.2).
 # status: UNTUNED until Phase 3, then FROZEN. After FROZEN, nothing here changes.
 
-status: UNTUNED
+status: FROZEN
+frozen: "2026-11-28"
+tuning:                  # provenance (plan Phase 3); all 9 grid points in results/tuning_retina.csv
+  script: scripts/tune_retina.py
+  data: "fmnist validation, CNN proxy, 3 epochs, seed 0; score = mean val acc at photons inf, 100, 10, 3"
+  device: "cpu"
+  code_commit: "phase-03-retina working tree, run in the Phase 3 chat workspace; committed together with this file (see Phase_03_Handover)"
+  score_dog: 0.84725
+  score_adapt: 0.847042
 
 # Tuned in Phase 3 on Fashion-MNIST validation data, then frozen for all datasets.
-sigma_c: null            # grid {0.7, 1.0, 1.4}
+sigma_c: 1.4            # grid {0.7, 1.0, 1.4}
 sigma_s_ratio: 2.0       # sigma_s = 2 * sigma_c (locked)
-sigma_a: null            # grid {4, 6}
-eps_rel: null            # grid {0.01, 0.03, 0.1}
+sigma_a: 4              # grid {4, 6}
+eps_rel: 0.1           # grid {0.01, 0.03, 0.1}
 
 # Locked filter rules
 kernel_size_rule: "2*ceil(3*sigma)+1"
 padding: reflect
 cifar_sigma_scale: 1.1428571428571428   # 32 / 28, multiplies every sigma for cifar10g
 
-# Fixed per-dataset gains, computed in Phase 3 from 5,000 clean training images
-# (99th percentile rule, plan §2.2).
+# Fixed per-dataset gains, computed in Phase 3 from the first 5,000 clean training images
+# (99th percentile rule, plan §2.2). g: 1 / p99 of |DoG * x| on the clean image x = I.
+# c_adapt: p99 of a = k / (eps_rel * mean(k) + G_a * k) on the clean counts k = 1000 * I.
 gains:
-  mnist:    {g: null, c_adapt: null}
-  fmnist:   {g: null, c_adapt: null}
-  cifar10g: {g: null, c_adapt: null}
+  mnist:    {g: 3.472458, c_adapt: 4.491997}
+  fmnist:   {g: 4.830254, c_adapt: 2.711516}
+  cifar10g: {g: 6.438031, c_adapt: 1.686041}
