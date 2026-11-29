@@ -84,7 +84,8 @@ def main() -> int:
         check(cfg["run"]["status"] == "complete", f"training status complete (best epoch {cfg['run'].get('best_epoch')})")
         check(not cfg["run"].get("debug"), "no smoke-test limits used")
         commit = str(cfg["run"].get("git_commit", "unknown"))
-        check(commit != "unknown" and "dirty" not in commit, f"git commit recorded ({commit[:12]})")
+        # inside Amarel jobs git cannot run, so the hash ends in "-nodirtycheck" (accepted); "-dirty" is not
+        check(commit != "unknown" and not commit.endswith("-dirty"), f"git commit recorded ({commit})")
         r = cfg.get("retina") or {}
         same = r.get("status") == "FROZEN" and all(r.get(k) == rc.get(k) for k in RETINA_KEYS) \
             and r.get("gains") == rc.get("gains")
