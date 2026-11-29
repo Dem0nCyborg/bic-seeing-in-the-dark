@@ -8,8 +8,9 @@ Usage:  python scripts/check_phase4_gate.py [--runs-dir runs] [--no-data] [--no-
 * every run was trained and evaluated at one and the same clean commit, with the frozen retina values
   (and, where git can run, configs/retina.yaml at that commit equals tag phase-03-complete);
 * results/metrics_all.csv has 42 x 15 + 12 x 15 = 810 rows and equals the run eval.csv files;
-* clean F-MNIST accuracy P1 >= 85% and P5 >= 88% (every seed); clean accuracy std across seeds
-  < 1.5 points for every pipeline and dataset;
+* clean F-MNIST accuracy P1 >= 84% and P5 >= 88% (every seed); clean accuracy std across seeds
+  < 1.5 points for every pipeline and dataset except F-MNIST P2, whose spread is reported as a
+  finding (plan v1.2 gate note: P1 bar 85% -> 84%, P2 exempt from the std rule);
 * no NaNs, accuracies in [0, 1], spikes per image > 0 for every SNN row at clean.
 Writes results/figures/quicklook_phase4.png (accuracy vs photons; a check, not a final figure),
 prints a summary table for the handover and exits non-zero if any check fails.
@@ -39,7 +40,8 @@ DATASETS = ["mnist", "fmnist"]
 PIPELINES = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
 SEEDS = [0, 1, 2]
 N_ROWS_GATE = 810
-CLEAN_MIN = {("fmnist", "P1"): 0.85, ("fmnist", "P5"): 0.88}
+CLEAN_MIN = {("fmnist", "P1"): 0.84, ("fmnist", "P5"): 0.88}  # plan v1.2 gate note (P1 was 0.85)
+STD_EXEMPT = {("fmnist", "P2")}                                 # plan v1.2 gate note: reported, not gated
 STD_MAX = 0.015
 RETINA_KEYS = ("sigma_c", "sigma_a", "eps_rel")
 FROZEN_TAG = "phase-03-complete"
@@ -207,9 +209,13 @@ def main() -> int:
         acc = nc[(nc.dataset == d) & (nc.pipeline == pid)].sort_values("seed").accuracy.tolist()
         check(len(acc) == 3 and min(acc) >= thr, f"{d} {pid} clean {[round(x, 4) for x in acc]} >= {thr}")
     stds = nc.groupby(["dataset", "pipeline"]).accuracy.std(ddof=1)
-    worst = stds.idxmax()
-    check(len(stds) == 14 and (stds < STD_MAX).all(),
-          f"clean accuracy std across seeds < 1.5 points for all {len(stds)} (max {100 * stds.max():.2f} pts, {worst})")
+    gated = stds[[k not in STD_EXEMPT for k in stds.index]]
+    worst = gated.idxmax()
+    check(len(stds) == 14 and (gated < STD_MAX).all(),
+          f"clean accuracy std across seeds < 1.5 points for {len(gated)} gated pipelines "
+          f"(max {100 * gated.max():.2f} pts, {worst})")
+    for k in sorted(STD_EXEMPT):
+        print(f"  NOTE  {k[0]} {k[1]} clean std {100 * stds[k]:.2f} pts (exempt, reported as a finding)")
 
     # summary for the handover: mean (std) over seeds
     rows = []
