@@ -10,7 +10,7 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 3 (retina front end tuned and frozen). Results, figures and the live demo
+> **Status:** Phase 4 (main sweep on MNIST and Fashion-MNIST). Results, figures and the live demo
 > are added in later phases. This README is a stub and is completed in Phase 10.
 
 ## Setup
@@ -63,6 +63,18 @@ Slurm (submit from the repo root; re-submitting resumes or skips a finished run)
 ```bash
 sbatch --job-name=mnist_P1_s0 scripts/slurm/ilab_run.sh   mnist P1 0    # iLab
 sbatch --job-name=mnist_P1_s0 scripts/slurm/amarel_run.sh mnist P1 0    # Amarel
+```
+
+Sweep (plan §3.4): builds the run list, skips runs that are already trained and evaluated, and runs
+the rest here or as one Slurm job array (each task trains with `--resume`, then evaluates). It refuses
+to start if tracked files have uncommitted changes, so every run records the same commit.
+
+```bash
+python scripts/sweep.py --datasets mnist fmnist --pipelines P1 P2 P3 P4 P5 P6 P7 --seeds 0 1 2 --slurm   # Amarel
+python scripts/sweep.py ... --slurm --cluster ilab        # iLab
+python scripts/sweep.py ... --resume                      # here, one run after another
+python scripts/collect_results.py                         # -> results/metrics_all.csv (prints expected vs actual rows)
+python scripts/check_phase4_gate.py                       # Phase 4 Exit Gate + results/figures/quicklook_phase4.png
 ```
 
 Rate-coded evaluation draws its spikes from a CPU `torch.Generator` (seed 7), so `eval.csv`

@@ -27,4 +27,5 @@ env/
 
 # Cluster job output
 slurm-*.out
+slurm-runlist-*.txt
 *.err

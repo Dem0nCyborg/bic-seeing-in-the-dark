@@ -1,0 +1,155 @@
+project: bic-seeing-in-the-dark
+plan_version: '1.2'
+track: compressed
+lowlight:
+  lambda_ref: 1000
+  photons:
+  - .inf
+  - 1000
+  - 300
+  - 100
+  - 30
+  - 10
+  - 3
+  - 1
+  sigma_read:
+  - 0
+  - 1
+  noise_seed_base: 2026
+training:
+  optimizer: adam
+  lr: 0.001
+  batch_size: 128
+  early_stopping_patience: 5
+  early_stopping_metric: val_acc_clean
+  seeds:
+  - 0
+  - 1
+  - 2
+  val_fraction: 0.1
+  split_seed: 42
+  max_epochs: 10
+encoding:
+  T: 25
+  latency_threshold: 0.01
+snn:
+  beta: 0.9
+  threshold: 1.0
+  surrogate: fast_sigmoid
+  surrogate_slope: 25
+  reset_mechanism: subtract
+  learn_beta: false
+  loss: ce_rate_loss
+evaluation:
+  batch_size: 500
+  rate_generator_seed: 7
+energy:
+  e_ac_pJ: 0.9
+  e_mac_pJ: 4.6
+  source: Horowitz 2014, 45 nm (estimates, not hardware measurements)
+dataset:
+  name: mnist
+  dataset_id: 0
+  torchvision_class: MNIST
+  image_size: 28
+  n_train: 54000
+  n_val: 6000
+  n_test: 10000
+  model_size: small
+pipeline:
+  id: P5
+  norm: global
+  dog: false
+  encoding: none
+  model: cnn
+  in_channels: 1
+  tier: core
+  eval_fixed: true
+retina:
+  status: FROZEN
+  frozen: '2026-11-28'
+  tuning:
+    script: scripts/tune_retina.py
+    data: fmnist validation, CNN proxy, 3 epochs, seed 0; score = mean val acc at
+      photons inf, 100, 10, 3
+    device: cpu
+    code_commit: phase-03-retina working tree, run in the Phase 3 chat workspace;
+      committed together with this file (see Phase_03_Handover)
+    score_dog: 0.84725
+    score_adapt: 0.847042
+  sigma_c: 1.4
+  sigma_s_ratio: 2.0
+  sigma_a: 4
+  eps_rel: 0.1
+  kernel_size_rule: 2*ceil(3*sigma)+1
+  padding: reflect
+  cifar_sigma_scale: 1.1428571428571428
+  gains:
+    mnist:
+      g: 3.472458
+      c_adapt: 4.491997
+    fmnist:
+      g: 4.830254
+      c_adapt: 2.711516
+    cifar10g:
+      g: 6.438031
+      c_adapt: 1.686041
+run:
+  run_id: mnist_P5_s2
+  dataset: mnist
+  pipeline: P5
+  seed: 2
+  pipeline_spec:
+    norm: global
+    dog: false
+    encoding: none
+    model: cnn
+    in_channels: 1
+    tier: core
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
+  device: cuda
+  device_name: NVIDIA L40S
+  status: complete
+  started: '2026-11-29 00:08:31'
+  debug: null
+  finished: '2026-11-29 00:08:36'
+  epochs_trained: 10
+  best_epoch: 10
+  best_val_acc: 0.9875
+  stopped_early: false
+  mean_epoch_time_s: 0.39
+  total_train_time_s: 3.9
+env:
+  python: 3.12.9
+  platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
+  torch: 2.13.0+cu129
+  torchvision: 0.28.0+cu129
+  snntorch: 1.0.0
+  numpy: 2.5.3
+  scipy: 1.18.1
+  pandas: 3.0.5
+  matplotlib: 3.11.2
+  seaborn: 0.13.2
+  pyyaml: 6.0.3
+  pytest: 9.1.1
+evaluation_run:
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
+  device: cuda
+  device_name: NVIDIA L40S
+  n_rows: 30
+  limit: null
+  seconds: 4.3
+  finished: '2026-11-29 00:08:42'
+  env:
+    python: 3.12.9
+    platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
+    torch: 2.13.0+cu129
+    torchvision: 0.28.0+cu129
+    snntorch: 1.0.0
+    numpy: 2.5.3
+    scipy: 1.18.1
+    pandas: 3.0.5
+    matplotlib: 3.11.2
+    seaborn: 0.13.2
+    pyyaml: 6.0.3
+    pytest: 9.1.1

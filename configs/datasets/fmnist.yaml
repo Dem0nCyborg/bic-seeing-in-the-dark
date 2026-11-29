@@ -9,4 +9,4 @@ dataset:
   model_size: small
 
 training:
-  max_epochs: 15
+  max_epochs: 30   # plan v1.2 (was 15): models were still improving at epoch 15

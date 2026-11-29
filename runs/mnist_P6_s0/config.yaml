@@ -1,5 +1,5 @@
 project: bic-seeing-in-the-dark
-plan_version: '1.1'
+plan_version: '1.2'
 track: compressed
 lowlight:
   lambda_ref: 1000
@@ -106,20 +106,19 @@ run:
     model: cnn
     in_channels: 2
     tier: core
-  git_commit: 710466000ebded8e8ba8a375f6be2f71bedeb6f2-nodirtycheck
-  git_commit_note: 'commit 7104660 was reworded before merging (commit message only); the code is identical, git tree 586b0b008b5e3e0fff9cfc562fbacbc8bb1c1ab4, which is the reworded Phase 3 commit on main'
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
   device: cuda
   device_name: NVIDIA L40S
   status: complete
-  started: '2026-11-28 22:16:57'
+  started: '2026-11-29 00:08:31'
   debug: null
-  finished: '2026-11-28 22:17:13'
+  finished: '2026-11-29 00:08:40'
   epochs_trained: 10
   best_epoch: 10
   best_val_acc: 0.986333
   stopped_early: false
-  mean_epoch_time_s: 1.09
-  total_train_time_s: 10.9
+  mean_epoch_time_s: 0.78
+  total_train_time_s: 7.8
 env:
   python: 3.12.9
   platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
@@ -134,13 +133,13 @@ env:
   pyyaml: 6.0.3
   pytest: 9.1.1
 evaluation_run:
-  git_commit: 710466000ebded8e8ba8a375f6be2f71bedeb6f2-nodirtycheck
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
   device: cuda
   device_name: NVIDIA L40S
   n_rows: 15
   limit: null
-  seconds: 8.0
-  finished: '2026-11-28 22:17:40'
+  seconds: 5.4
+  finished: '2026-11-29 00:08:48'
   env:
     python: 3.12.9
     platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34

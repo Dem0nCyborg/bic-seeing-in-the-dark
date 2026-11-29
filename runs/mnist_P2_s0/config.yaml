@@ -1,5 +1,5 @@
 project: bic-seeing-in-the-dark
-plan_version: '1.1'
+plan_version: '1.2'
 track: compressed
 lowlight:
   lambda_ref: 1000
@@ -66,24 +66,34 @@ pipeline:
   tier: core
   eval_fixed: false
 retina:
-  status: UNTUNED
-  sigma_c: null
+  status: FROZEN
+  frozen: '2026-11-28'
+  tuning:
+    script: scripts/tune_retina.py
+    data: fmnist validation, CNN proxy, 3 epochs, seed 0; score = mean val acc at
+      photons inf, 100, 10, 3
+    device: cpu
+    code_commit: phase-03-retina working tree, run in the Phase 3 chat workspace;
+      committed together with this file (see Phase_03_Handover)
+    score_dog: 0.84725
+    score_adapt: 0.847042
+  sigma_c: 1.4
   sigma_s_ratio: 2.0
-  sigma_a: null
-  eps_rel: null
+  sigma_a: 4
+  eps_rel: 0.1
   kernel_size_rule: 2*ceil(3*sigma)+1
   padding: reflect
   cifar_sigma_scale: 1.1428571428571428
   gains:
     mnist:
-      g: null
-      c_adapt: null
+      g: 3.472458
+      c_adapt: 4.491997
     fmnist:
-      g: null
-      c_adapt: null
+      g: 4.830254
+      c_adapt: 2.711516
     cifar10g:
-      g: null
-      c_adapt: null
+      g: 6.438031
+      c_adapt: 1.686041
 run:
   run_id: mnist_P2_s0
   dataset: mnist
@@ -96,23 +106,19 @@ run:
     model: snn
     in_channels: 1
     tier: core
-  git_commit: f7b74a80e2def3ba5f02d95bf24e06ab5f2e980d
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
   device: cuda
   device_name: NVIDIA L40S
   status: complete
-  started: '2026-11-28 10:25:23'
+  started: '2026-11-29 00:00:21'
   debug: null
-  finished: '2026-11-28 10:27:34'
+  finished: '2026-11-29 00:02:19'
   epochs_trained: 10
   best_epoch: 10
   best_val_acc: 0.949667
   stopped_early: false
-  mean_epoch_time_s: 11.76
-  total_train_time_s: 117.6
-  git_commit_note: 'recorded by hand in Phase 2: git could not run on the Amarel compute
-    node, so the job wrote ''unknown''. The job ran branch phase-02-engine, whose
-    only Phase 2 commit is this one (fetched and checked out on Amarel just before
-    sbatch). Fixed in utils.git_hash for later runs.'
+  mean_epoch_time_s: 11.66
+  total_train_time_s: 116.6
 env:
   python: 3.12.9
   platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
@@ -127,13 +133,13 @@ env:
   pyyaml: 6.0.3
   pytest: 9.1.1
 evaluation_run:
-  git_commit: f7b74a80e2def3ba5f02d95bf24e06ab5f2e980d
+  git_commit: b672c3b8bf2981ab55cee0d1fa3f41625df9c3c0-nodirtycheck
   device: cuda
   device_name: NVIDIA L40S
   n_rows: 15
   limit: null
-  seconds: 7.4
-  finished: '2026-11-28 10:27:43'
+  seconds: 7.3
+  finished: '2026-11-29 00:02:28'
   env:
     python: 3.12.9
     platform: Linux-5.14.0-570.134.1.el9_6.x86_64-x86_64-with-glibc2.34
