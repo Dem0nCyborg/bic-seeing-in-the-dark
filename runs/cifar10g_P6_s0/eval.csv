@@ -1,0 +1,16 @@
+run_id,dataset,pipeline,model,encoding,seed,T,photons,sigma_read,norm_eval,accuracy,n_images,input_spikes_per_img,spikes_L1,spikes_L2,spikes_L3,spikes_out,spikes_per_img,synops_per_img,macs_per_img,frontend_macs_per_img,energy_body_pJ,energy_frontend_pJ,energy_total_pJ
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,inf,0,local,0.5894,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,1000,0,local,0.5834,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,1000,1,local,0.5852,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,300,0,local,0.5727,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,300,1,local,0.5785,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,100,0,local,0.5436,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,100,1,local,0.5403,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,30,0,local,0.465,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,30,1,local,0.4596,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,10,0,local,0.3546,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,10,1,local,0.3277,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,3,0,local,0.2333,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,3,1,local,0.1764,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,1,0,local,0.1626,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4
+cifar10g_P6_s0,cifar10g,P6,cnn,none,0,,1,1,local,0.1222,10000,,,,,,,,10047488,1314816,46218444.8,6048153.6,52266598.4

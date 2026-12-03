@@ -172,3 +172,46 @@ def test_build_model_rejects_unknown():
         build_model("rnn", "mnist", 1)
     with pytest.raises(ValueError):
         build_model("snn", "imagenet", 1)
+
+
+# --------------------------------------------------------------------------- CIFAR model (Phase 5)
+def test_cifar_cnn_macs_exact():
+    """conv1 294,912 + conv2 4,718,592 + conv3 4,718,592 + fc 20,480 = 9,752,576."""
+    m = build_model("cnn", "cifar10g", 1)
+    assert count_macs(m, input_shape("cifar10g", 1)) == 9_752_576
+
+
+def test_cifar_cnn_macs_two_channels():
+    m = build_model("cnn", "cifar10g", 2)
+    assert count_macs(m, input_shape("cifar10g", 2)) == 2 * 294_912 + 2 * 4_718_592 + 20_480
+
+
+def test_fanouts_cifar():
+    m = build_model("snn", "cifar10g", 2)
+    assert fanouts(m) == {"input": 32 * 9, "L1": 64 * 9, "L2": 128 * 9, "L3": 10}
+
+
+@pytest.mark.parametrize("model_type", ["snn", "cnn"])
+@pytest.mark.parametrize("cin", [1, 2])
+def test_cifar_one_batch_forward_backward(model_type, cin):
+    """Smoke test: one batch of the CIFAR model through the training loss, backward and one Adam step."""
+    from src.train import loss_fn
+
+    torch.manual_seed(0)
+    m = build_model(model_type, "cifar10g", cin)
+    y = torch.arange(4) % 10
+    if model_type == "snn":
+        out = m(_spikes(T, 4, cin, 32, p=0.3))
+        assert out[0].shape == (T, 4, 10)
+    else:
+        out = m(torch.rand(4, cin, 32, 32))
+        assert out.shape == (4, 10)
+    loss = loss_fn(model_type, out, y)
+    assert torch.isfinite(loss)
+    loss.backward()
+    for name, p in m.named_parameters():
+        assert p.grad is not None and torch.isfinite(p.grad).all(), name
+    assert m.convs[0].weight.grad.abs().sum() > 0
+    before = m.convs[0].weight.detach().clone()
+    torch.optim.Adam(m.parameters(), lr=5e-4).step()
+    assert not torch.equal(before, m.convs[0].weight)
