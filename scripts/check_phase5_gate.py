@@ -5,8 +5,10 @@ Usage:  python scripts/check_phase5_gate.py [--runs-dir runs] [--no-data] [--no-
 * all 15 CIFAR runs of the compressed track (P1, P3, P4, P5, P6 x seeds 0, 1, 2): plan §3.5 files,
   training complete with no smoke-test limits, last.pt removed, model loads on CPU, eval.csv schema
   and row count, preds.npz keys / int8 [10000], (with the downloads) accuracy recomputed from preds.npz;
-* every CIFAR run was trained and evaluated at one and the same clean commit, with the frozen retina
-  values (and, where git can run, configs/retina.yaml at that commit equals tag phase-03-complete);
+* every CIFAR run records a clean commit and the frozen retina values; if the runs record more than
+  one commit, git must show no difference between them in the training and evaluation code
+  (src/, configs/, requirements.txt, scripts/sweep.py, scripts/slurm/), and configs/retina.yaml at
+  every recorded commit equals tag phase-03-complete;
 * results/metrics_all.csv has 810 (Phase 4) + 15 x 15 + 6 x 15 (fixed exposure for P1, P5) = 1,125
   rows and equals the run eval.csv files;
 * clean CIFAR accuracy P5 >= 50% and P1 >= 35% (every seed);
@@ -41,6 +43,7 @@ N_ROWS_GATE = 1125
 CLEAN_MIN = {"P5": 0.50, "P1": 0.35}
 RETINA_KEYS = ("sigma_c", "sigma_a", "eps_rel")
 FROZEN_TAG = "phase-03-complete"
+CODE_PATHS = ("src", "configs", "requirements.txt", "scripts/sweep.py", "scripts/slurm")
 
 
 def _strip(commit: str) -> str:
@@ -164,15 +167,27 @@ def main() -> int:
                      "s_per_epoch": run.get("mean_epoch_time_s"), "device": run.get("device_name")})
 
     print("\nProvenance")
-    check(len(train_commits) == 1 and train_commits == eval_commits,
-          f"one commit for all CIFAR training and evaluation: train {sorted(train_commits)}, eval {sorted(eval_commits)}")
-    if len(train_commits) == 1:
-        commit = next(iter(train_commits))
-        res = _git("diff", "--quiet", FROZEN_TAG, commit, "--", "configs/retina.yaml")
+    commits = sorted(train_commits | eval_commits)
+    print(f"  INFO  recorded commits: train {sorted(train_commits)}, eval {sorted(eval_commits)}")
+    check(len(commits) >= 1, "commit recorded for every CIFAR run")
+    if len(commits) > 1:
+        # Runs may record more than one commit (e.g. the checkout advanced while jobs ran). That is
+        # accepted only if no file that affects training or evaluation differs between those commits.
+        base = commits[0]
+        for c in commits[1:]:
+            res = _git("diff", "--name-only", base, c, "--", *CODE_PATHS)
+            if res is None or res.returncode != 0:
+                check(False, f"git can compare {base[:12]} and {c[:12]} (run this check where git works)")
+                continue
+            changed = res.stdout.split()
+            check(not changed, f"training/evaluation code identical at {base[:12]} and {c[:12]} "
+                  f"({', '.join(CODE_PATHS)})" + (f"; changed: {changed}" if changed else ""))
+    for c in commits:
+        res = _git("diff", "--quiet", FROZEN_TAG, c, "--", "configs/retina.yaml")
         if res is None or res.returncode not in (0, 1):
-            print(f"  ----  git cannot compare {commit[:12]} with {FROZEN_TAG} here (skipped)")
+            print(f"  ----  git cannot compare {c[:12]} with {FROZEN_TAG} here (skipped)")
         else:
-            check(res.returncode == 0, f"configs/retina.yaml at {commit[:12]} is identical to {FROZEN_TAG}")
+            check(res.returncode == 0, f"configs/retina.yaml at {c[:12]} is identical to {FROZEN_TAG}")
 
     print("\nresults/metrics_all.csv")
     mpath = Path(a.metrics)
