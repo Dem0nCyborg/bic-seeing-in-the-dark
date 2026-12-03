@@ -10,7 +10,7 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 4 (main sweep on MNIST and Fashion-MNIST). Results, figures and the live demo
+> **Status:** Phase 5 (CIFAR-10 grayscale sweep; MNIST and Fashion-MNIST done in Phase 4). Results, figures and the live demo
 > are added in later phases. This README is a stub and is completed in Phase 10.
 
 ## Setup
@@ -75,6 +75,8 @@ python scripts/sweep.py ... --slurm --cluster ilab        # iLab
 python scripts/sweep.py ... --resume                      # here, one run after another
 python scripts/collect_results.py                         # -> results/metrics_all.csv (prints expected vs actual rows)
 python scripts/check_phase4_gate.py                       # Phase 4 Exit Gate + results/figures/quicklook_phase4.png
+python scripts/sweep.py --datasets cifar10g --pipelines P1 P3 P4 P5 P6 --seeds 0 1 2 --slurm   # CIFAR (compressed track)
+python scripts/check_phase5_gate.py                       # Phase 5 Exit Gate + results/figures/quicklook_phase5.png
 ```
 
 Rate-coded evaluation draws its spikes from a CPU `torch.Generator` (seed 7), so `eval.csv`
