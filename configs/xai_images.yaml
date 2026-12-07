@@ -1,9 +1,109 @@
-# Fixed XAI test indices (plan Phase 6): 16 per dataset, stratified by class, seed 123.
-# Filled in Phase 6.
-status: TODO_PHASE_6
+status: FROZEN
 selection_seed: 123
 per_dataset: 16
+rule: per class n//10 images, +1 for the first n%10 classes of a seeded permutation;
+  drawn without replacement from the test split; sorted ascending
 indices:
-  mnist: []
-  fmnist: []
-  cifar10g: []
+  mnist:
+  - 258
+  - 1541
+  - 2078
+  - 2357
+  - 2379
+  - 2464
+  - 4291
+  - 4344
+  - 4593
+  - 4997
+  - 6381
+  - 7540
+  - 7808
+  - 8248
+  - 8260
+  - 8671
+  fmnist:
+  - 191
+  - 1564
+  - 2206
+  - 2406
+  - 2424
+  - 2570
+  - 4389
+  - 4441
+  - 4638
+  - 4877
+  - 6251
+  - 7481
+  - 7833
+  - 8213
+  - 8323
+  - 8695
+  cifar10g:
+  - 270
+  - 1349
+  - 2205
+  - 2477
+  - 2520
+  - 2786
+  - 4330
+  - 4443
+  - 4592
+  - 5015
+  - 6237
+  - 7500
+  - 7781
+  - 8073
+  - 8103
+  - 8761
+labels:
+  mnist:
+  - 2
+  - 8
+  - 5
+  - 1
+  - 1
+  - 4
+  - 4
+  - 9
+  - 7
+  - 2
+  - 3
+  - 6
+  - 5
+  - 7
+  - 0
+  - 0
+  fmnist:
+  - 2
+  - 8
+  - 5
+  - 1
+  - 1
+  - 4
+  - 4
+  - 7
+  - 9
+  - 2
+  - 3
+  - 6
+  - 5
+  - 7
+  - 0
+  - 0
+  cifar10g:
+  - 2
+  - 8
+  - 5
+  - 1
+  - 1
+  - 4
+  - 9
+  - 4
+  - 7
+  - 2
+  - 3
+  - 6
+  - 5
+  - 0
+  - 7
+  - 0

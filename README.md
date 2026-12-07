@@ -10,7 +10,7 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 5 (CIFAR-10 grayscale sweep; MNIST and Fashion-MNIST done in Phase 4). Results, figures and the live demo
+> **Status:** Phase 6 (explainability: Grad-CAM, attribution precision, deletion curves; all training runs done in Phases 4-5). Final analysis, figures and the live demo
 > are added in later phases. This README is a stub and is completed in Phase 10.
 
 ## Setup
@@ -93,11 +93,27 @@ Fashion-MNIST validation data and are **frozen** in `configs/retina.yaml` (all 9
 python scripts/tune_retina.py     # tuning + gains + freeze (refuses to run once retina.yaml is FROZEN)
 ```
 
+## Explainability (Phase 6)
+
+`src/xai.py`: Grad-CAM for SNN and CNN on the output of the last conv block (true-class membrane
+summed over time for the SNN, logit for the CNN); `gradcam(model, model_type, x_input, target_class)`
+works on a single image. Seed-0 models, native normalization, sigma_read 0, CPU.
+
+```bash
+python scripts/run_xai.py images      # configs/xai_images.yaml: 16 stratified test images per dataset (seed 123)
+python scripts/run_xai.py precision   # results/xai_precision.csv: MNIST, F-MNIST, 1,000 images, 8 levels
+python scripts/run_xai.py deletion    # results/deletion.csv: all datasets, 500 images, levels clean and 3
+python scripts/run_xai.py cams        # results/xai_cams.npz: maps of the XAI images (for Fig 6)
+python scripts/fig_xai.py             # Fig 6 from the committed files above
+python scripts/check_phase6_gate.py   # Phase 6 Exit Gate
+```
+
 ## Figures
 
 ```bash
 python scripts/fig_lowlight.py    # Fig 1: example images at every light level (+ local adaptation row)
 python scripts/fig_retina.py      # Fig 2: input, ON, OFF, adapted, adapted + ON/OFF at 1000 vs 3 photons
+python scripts/fig_xai.py         # Fig 6: Grad-CAM grids (pipelines x light levels) per dataset
 ```
 
 ## Repository map
