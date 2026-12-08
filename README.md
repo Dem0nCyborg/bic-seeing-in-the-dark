@@ -10,8 +10,8 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 6 (explainability: Grad-CAM, attribution precision, deletion curves; all training runs done in Phases 4-5). Final analysis, figures and the live demo
-> are added in later phases. This README is a stub and is completed in Phase 10.
+> **Status:** Phase 7 (analysis, statistics and final figures; answers to the research questions in
+> `report/findings.md`). The live demo is added in Phase 8. This README is a stub and is completed in Phase 10.
 
 ## Setup
 
@@ -108,11 +108,33 @@ python scripts/fig_xai.py             # Fig 6 from the committed files above
 python scripts/check_phase6_gate.py   # Phase 6 Exit Gate
 ```
 
+## Analysis and statistics (Phase 7)
+
+`src/analysis.py`: robustness score and AUC per run (mean and std over seeds), paired bootstrap over test images
+(10,000 resamples, seed 0, Holm correction within each dataset) for the comparison family P4-P3, P7-P1 (RQ1),
+P3-P1 (RQ2), P4-P6 (RQ3), P4-P5 and fixed vs global exposure. CPU, about 15 s.
+
+```bash
+python -m src.analysis                # results/robustness_runs.csv, summary_robustness.csv, stats_comparisons.csv
+python scripts/fig_results.py         # Figs 3, 5, A1, A2 and the Fig 4 tables (CSV, Markdown, LaTeX), CSV only
+python scripts/check_phase7_gate.py   # Phase 7 Exit Gate (--timed also times make_all_figures.py)
+```
+
 ## Figures
+
+Every figure and table, from the committed files, in under a minute on a laptop CPU:
+
+```bash
+python scripts/make_all_figures.py            # Figs 1-6, appendix, tables and statistics (needs the datasets)
+python scripts/make_all_figures.py --no-data  # only the CSV-based figures and tables (no download)
+```
+
+Individual figures:
 
 ```bash
 python scripts/fig_lowlight.py    # Fig 1: example images at every light level (+ local adaptation row)
 python scripts/fig_retina.py      # Fig 2: input, ON, OFF, adapted, adapted + ON/OFF at 1000 vs 3 photons
+python scripts/fig_results.py     # Fig 3 accuracy vs light, Fig 4 tables, Fig 5 spikes and energy, Figs A1-A2
 python scripts/fig_xai.py         # Fig 6: Grad-CAM grids (pipelines x light levels) per dataset
 ```
 
