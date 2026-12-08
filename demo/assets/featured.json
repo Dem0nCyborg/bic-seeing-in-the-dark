@@ -1,0 +1,218 @@
+{
+ "mnist": [
+  {
+   "kind": "retina_wins",
+   "test_index": 882,
+   "label": 9,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 7,
+    "P4": 9,
+    "P5": 7,
+    "P6": 9
+   },
+   "sample": 91
+  },
+  {
+   "kind": "retina_wins",
+   "test_index": 2,
+   "label": 1,
+   "photons": "1",
+   "sigma_read": 1,
+   "preds": {
+    "P1": 8,
+    "P4": 1,
+    "P5": 8,
+    "P6": 1
+   },
+   "sample": 10
+  },
+  {
+   "kind": "cnn_collapse",
+   "test_index": 336,
+   "label": 9,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 9,
+    "P4": 9,
+    "P5": 4,
+    "P6": 9
+   },
+   "sample": 90
+  },
+  {
+   "kind": "standard_wins",
+   "test_index": 18,
+   "label": 3,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 3,
+    "P4": 8,
+    "P5": 3,
+    "P6": 3
+   },
+   "sample": 30
+  },
+  {
+   "kind": "all_fail",
+   "test_index": 340,
+   "label": 5,
+   "photons": "inf",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "sample": 51
+  }
+ ],
+ "fmnist": [
+  {
+   "kind": "retina_wins",
+   "test_index": 57,
+   "label": 4,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 2,
+    "P4": 4,
+    "P5": 6,
+    "P6": 2
+   },
+   "sample": 40
+  },
+  {
+   "kind": "retina_wins",
+   "test_index": 4,
+   "label": 6,
+   "photons": "1",
+   "sigma_read": 1,
+   "preds": {
+    "P1": 8,
+    "P4": 6,
+    "P5": 6,
+    "P6": 6
+   },
+   "sample": 60
+  },
+  {
+   "kind": "cnn_collapse",
+   "test_index": 0,
+   "label": 9,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 9,
+    "P4": 9,
+    "P5": 5,
+    "P6": 9
+   },
+   "sample": 90
+  },
+  {
+   "kind": "standard_wins",
+   "test_index": 258,
+   "label": 2,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 2,
+    "P4": 6,
+    "P5": 6,
+    "P6": 6
+   },
+   "sample": 21
+  },
+  {
+   "kind": "all_fail",
+   "test_index": 23,
+   "label": 9,
+   "photons": "inf",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 5,
+    "P4": 5,
+    "P5": 5,
+    "P6": 5
+   },
+   "sample": 91
+  }
+ ],
+ "cifar10g": [
+  {
+   "kind": "retina_wins",
+   "test_index": 20,
+   "label": 7,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 1,
+    "P4": 7,
+    "P5": 6,
+    "P6": 4
+   },
+   "sample": 71
+  },
+  {
+   "kind": "retina_wins",
+   "test_index": 8,
+   "label": 3,
+   "photons": "1",
+   "sigma_read": 1,
+   "preds": {
+    "P1": 6,
+    "P4": 3,
+    "P5": 6,
+    "P6": 3
+   },
+   "sample": 30
+  },
+  {
+   "kind": "cnn_collapse",
+   "test_index": 13,
+   "label": 7,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 7,
+    "P4": 7,
+    "P5": 6,
+    "P6": 7
+   },
+   "sample": 70
+  },
+  {
+   "kind": "standard_wins",
+   "test_index": 18,
+   "label": 8,
+   "photons": "10",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 8,
+    "P4": 9,
+    "P5": 6,
+    "P6": 9
+   },
+   "sample": 80
+  },
+  {
+   "kind": "all_fail",
+   "test_index": 7,
+   "label": 6,
+   "photons": "inf",
+   "sigma_read": 0,
+   "preds": {
+    "P1": 4,
+    "P4": 4,
+    "P5": 4,
+    "P6": 4
+   },
+   "sample": 60
+  }
+ ]
+}
