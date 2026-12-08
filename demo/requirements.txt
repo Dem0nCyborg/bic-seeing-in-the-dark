@@ -1,1 +1,5 @@
-# Demo requirements (pinned Gradio version) are added in Phase 8.
+# Live demo (plan Phase 8): the project environment plus a pinned Gradio.
+# Install from the repo root:   pip install -r demo/requirements.txt
+# Then run (CPU, offline):      python -m demo.app
+-r ../requirements.txt
+gradio==6.33.0

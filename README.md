@@ -10,8 +10,8 @@ local light adaptation and ON/OFF centre-surround filtering, test them on images
 dark with a realistic photon-noise model, and compare them with standard spike encodings
 and a conventional CNN, in accuracy, spikes and estimated energy.
 
-> **Status:** Phase 7 (analysis, statistics and final figures; answers to the research questions in
-> `report/findings.md`). The live demo is added in Phase 8. This README is a stub and is completed in Phase 10.
+> **Status:** Phase 8 (live demo app). Answers to the research questions are in `report/findings.md`.
+> This README is a stub and is completed in Phase 10.
 
 ## Setup
 
@@ -120,6 +120,24 @@ python scripts/fig_results.py         # Figs 3, 5, A1, A2 and the Fig 4 tables (
 python scripts/check_phase7_gate.py   # Phase 7 Exit Gate (--timed also times make_all_figures.py)
 ```
 
+## Live demo (Phase 8)
+
+A browser app that runs the trained seed-0 models live on a laptop CPU, offline after install: pick a test image
+(or draw a digit, or upload a picture), dim the light, and compare the standard SNN (P1), the retina SNN (P4) and
+the CNN (P5), optionally the retina CNN (P6). Tabs: Live comparison, Light sweep, Results.
+No dataset download is needed; the app reads `demo/assets/` and `results/`.
+
+```bash
+pip install -r demo/requirements.txt   # project requirements + pinned Gradio
+python -m demo.app                     # opens http://127.0.0.1:7860 (--port, --no-browser)
+```
+
+- Walkthrough for a 3-minute demo: `demo/DEMO_SCRIPT.md`; backup recording: `demo/demo_walkthrough.mp4`.
+- Single-image API used by the app: `src/inference.py` (`load_pipeline`, `run_pipeline`).
+- `python scripts/build_demo_assets.py` rebuilds `demo/assets/` (needs the datasets);
+  `python scripts/check_phase8_gate.py` runs the Phase 8 Exit Gate.
+- Energy figures in the app are estimates, not hardware measurements.
+
 ## Figures
 
 Every figure and table, from the committed files, in under a minute on a laptop CPU:
@@ -148,7 +166,7 @@ python scripts/fig_xai.py         # Fig 6: Grad-CAM grids (pipelines x light lev
 | `tests/` | pytest suite; `@pytest.mark.data` tests need the dataset downloads |
 | `runs/` | one folder per training run (committed; small models) |
 | `results/` | metrics CSVs and figures |
-| `demo/` | live demo app (Phase 8) |
+| `demo/` | live demo app (`app.py`), its assets, demo script and backup recording |
 | `report/` | report and slides material |
 
 ## License
