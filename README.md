@@ -6,7 +6,7 @@ Course project for 525 Brain-Inspired Computing (Prof. Konstantinos Michmizos), 
 Team: Chandan Bhopi, Rithvika Sapalya, Pranjali Chavan, Riya Bankar.
 Report: [`report/Seeing_in_the_Dark_report.pdf`](report/Seeing_in_the_Dark_report.pdf) (Word version next to it).
 
-We build spiking neural networks (SNNs) whose input stage copies two retinal mechanisms, local light
+We build spiking neural networks (SNNs) whose input stage copies two retinal mechanism, local light
 adaptation (divisive normalization by the local mean) and ON/OFF centre-surround filtering (difference of
 Gaussians). We test them on MNIST, Fashion-MNIST and grayscale CIFAR-10 images made dark with a Poisson
 photon-noise model (1000 down to 1 photon per white pixel) and compare them with standard spike encodings
